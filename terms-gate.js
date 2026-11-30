@@ -3,7 +3,7 @@
    Visitors who open the booking page directly see the same popup there.
    The choice is kept for this browser session only (sessionStorage). */
 (function () {
-  var VERSION = "2026-11-30";           // change when the terms change, so everyone accepts again
+  var VERSION = "2026-11-30b";           // change when the terms change, so everyone accepts again
   var KEY = "gb_terms_ok";
   var EN = (document.documentElement.lang || "nl").slice(0, 2) === "en";
 
@@ -12,7 +12,7 @@
     intro: "Please read and accept our terms & conditions to continue to the booking form.",
     points: [
       "Cancel or reschedule free of charge up to <strong>24 hours</strong> before.",
-      "Cancelling later or not showing up: we may charge <strong>50%</strong> of the treatment price.",
+      "Cancelling later or not showing up: we may charge <strong>25%</strong> of the treatment price.",
       "Your appointment is only fixed once we have <strong>confirmed</strong> it."
     ],
     read: "Read the terms &amp; conditions", href: "/en/terms.html",
@@ -23,7 +23,7 @@
     intro: "Lees en accepteer de algemene voorwaarden om verder te gaan naar het boeken.",
     points: [
       "Kosteloos annuleren of verplaatsen tot <strong>24 uur</strong> vooraf.",
-      "Later annuleren of niet komen: we kunnen <strong>50%</strong> van de prijs in rekening brengen.",
+      "Later annuleren of niet komen: we kunnen <strong>25%</strong> van de prijs in rekening brengen.",
       "Je afspraak staat pas vast als wij hem hebben <strong>bevestigd</strong>."
     ],
     read: "Lees de algemene voorwaarden", href: "/voorwaarden.html",
