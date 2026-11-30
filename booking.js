@@ -189,6 +189,9 @@ function validateBooking() {
   toggleErr("errServices", state.services.length === 0); if (!state.services.length) ok = false;
   toggleErr("errDate", !state.date); if (!state.date) ok = false;
   toggleErr("errTime", !state.time); if (!state.time) ok = false;
+  const terms = document.getElementById("termsOk");
+  const termsOk = !terms || terms.checked;
+  toggleErr("errTerms", !termsOk); if (!termsOk) ok = false;
   if (!ok) document.querySelector(".err.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
   return ok;
 }
@@ -206,6 +209,7 @@ function buildMessage(bold) {
   msg += `${b("Date:")} ${state.date}\n${b("Time:")} ${state.time}\n\n${b("Services:")}\n`;
   state.services.forEach(s => { msg += `• ${s.category} — ${s.name}\n`; });
   if (note) msg += `\n${b("Note:")} ${note}\n`;
+  msg += `\n${b("Terms & conditions:")} agreed (glowbliss-beautyparlour.nl/voorwaarden.html)\n`;
   msg += `\nPlease confirm my appointment. Thank you!`;
   return msg;
 }
@@ -226,4 +230,9 @@ document.getElementById("submitSms").addEventListener("click", () => {
   if (!validateBooking()) return;
   const sep = isAppleMobile() ? "&" : "?";
   window.location.href = `sms:+${SALON_NUMBER}${sep}body=${encodeURIComponent(buildMessage(false))}`;
+});
+
+// Hide the terms error as soon as the box is ticked
+document.getElementById("termsOk")?.addEventListener("change", e => {
+  if (e.target.checked) toggleErr("errTerms", false);
 });
