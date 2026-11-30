@@ -1585,3 +1585,120 @@ html { font-synthesis-weight: none; }
 .terms-label input { width: 22px; height: 22px; margin: .15rem 0 0; flex: none; accent-color: var(--btn-bg, #9a4e4e); cursor: pointer; }
 .terms-label a { color: var(--accent-text); text-decoration: underline; }
 .terms-check .err { margin-left: 2.1rem; }
+
+/* ---------- BOOKING: TERMS POPUP (terms-gate.js) ---------- */
+html.tg-open { overflow: hidden; }
+.tg-backdrop {
+  position: fixed; inset: 0; z-index: 100000;
+  background: rgba(30, 18, 18, .55);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  animation: tgFade .2s ease;
+}
+.tg-backdrop[hidden] { display: none; }
+.tg-dialog {
+  background: var(--bg); color: var(--ink);
+  width: min(560px, 100%); max-height: calc(100vh - 2rem); overflow: auto;
+  border-radius: 18px; padding: 2rem 1.8rem 1.6rem;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.6);
+}
+.tg-dialog h2 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; margin-bottom: .8rem; }
+.tg-dialog p { color: var(--ink-soft); line-height: 1.6; }
+.tg-points { margin: 1rem 0 1rem 1.1rem; color: var(--ink); line-height: 1.6; }
+.tg-points li { margin-bottom: .35rem; }
+.tg-points strong { font-weight: 600; }
+.tg-read { color: var(--accent-text); text-decoration: underline; display: inline-block; padding: .4rem 0; }
+.tg-check { display: flex; gap: .7rem; align-items: flex-start; margin: 1rem 0 1.4rem; cursor: pointer; line-height: 1.5; }
+.tg-check input { width: 22px; height: 22px; margin: .1rem 0 0; flex: none; accent-color: var(--btn-bg, #9a4e4e); cursor: pointer; }
+.tg-actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+.tg-go[disabled] { opacity: .45; cursor: not-allowed; }
+.tg-cancel {
+  background: none; border: 1px solid var(--ink); color: var(--ink);
+  border-radius: 100px; padding: .8rem 1.6rem; min-height: 44px; cursor: pointer;
+  font-family: var(--sans); font-size: .9rem;
+}
+.tg-cancel:hover { background: var(--card); }
+@keyframes tgFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tg-backdrop { animation: none; } }
+
+/* ---------- BOOKING: 3-STEP WIZARD ---------- */
+.wiz-progress {
+  list-style: none; display: flex; gap: .5rem; margin: 0 0 1.4rem; padding: 0;
+  counter-reset: none;
+}
+.wiz-progress li {
+  flex: 1; display: flex; align-items: center; gap: .55rem;
+  padding: .6rem .8rem; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--line);
+  color: var(--ink-soft); font-size: .88rem;
+}
+.wiz-progress .wp-num {
+  width: 28px; height: 28px; border-radius: 50%; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); font-weight: 600; font-size: .85rem;
+}
+.wiz-progress li.is-current { border-color: var(--btn-bg); color: var(--ink); font-weight: 500; }
+.wiz-progress li.is-current .wp-num { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+.wiz-progress li.is-done .wp-num { background: var(--card); color: var(--accent-text); border-color: var(--accent-text); }
+.wiz-title { font-size: 1.7rem; margin-bottom: 1.2rem; }
+.wiz-title:focus { outline: none; }
+.wiz-sub { font-size: 1.25rem; margin: 1.4rem 0 .8rem; }
+.wiz-step[hidden] { display: none; }
+
+.cat-tabs {
+  display: flex; gap: .5rem; overflow-x: auto; padding: .2rem .1rem .8rem;
+  margin-bottom: .6rem; scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+}
+.cat-tab {
+  flex: none; display: inline-flex; align-items: center; gap: .45rem;
+  min-height: 44px; padding: .55rem 1.1rem; border-radius: 100px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: .92rem; cursor: pointer; white-space: nowrap;
+  transition: background .2s, border-color .2s;
+}
+.cat-tab:hover { border-color: var(--accent); }
+.cat-tab.is-active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+.cat-tab:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.cat-count {
+  min-width: 22px; height: 22px; padding: 0 .35rem; border-radius: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold); color: #fff; font-size: .75rem; font-weight: 600;
+}
+.cat-tab.is-active .cat-count { background: var(--btn-fg); color: var(--btn-bg); }
+.svc-group[hidden] { display: none; }
+
+.wiz-summary {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1rem 1.2rem; margin-bottom: .5rem;
+}
+.wiz-summary h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.wiz-sum-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+.wiz-sum-row ul { margin: 0; padding-left: 1.1rem; line-height: 1.6; }
+.wiz-edit {
+  background: none; border: 0; color: var(--accent-text); text-decoration: underline;
+  cursor: pointer; font-family: var(--sans); font-size: .88rem; min-height: 44px; padding: 0 .2rem; flex: none;
+}
+.terms-note { display: flex; gap: .5rem; align-items: flex-start; color: var(--ink-soft); font-size: .9rem; margin-top: 1rem; }
+.terms-note svg { flex: none; margin-top: .2rem; }
+.terms-note a { color: var(--accent-text); text-decoration: underline; }
+
+.wiz-bar { gap: .8rem; }
+.wiz-bar .sum-info { flex: 1; min-width: 160px; }
+.wiz-back {
+  background: none; border: 1px solid rgba(255,255,255,.35); color: var(--bg);
+  border-radius: 100px; min-height: 44px; padding: 0 1.1rem; cursor: pointer;
+  font-family: var(--sans); font-size: .9rem;
+}
+.wiz-back:hover { border-color: var(--bg); }
+.wiz-next { min-height: 44px; }
+.wiz-bar [hidden] { display: none !important; }
+@media (max-width: 600px) {
+  .wiz-progress .wp-label { font-size: .78rem; }
+  .wiz-progress li { padding: .5rem; gap: .4rem; flex-direction: column; text-align: center; }
+  .wiz-bar { padding: .9rem 1rem; }
+  .wiz-bar .sum-info b { font-size: 1.15rem; }
+  .wiz-bar .sum-actions { width: 100%; }
+  .wiz-bar .sum-actions .btn-submit { flex: 1; justify-content: center; }
+}
+.cat-count[hidden] { display: none; }
+@media (min-width: 700px) { .cat-tabs { flex-wrap: wrap; overflow: visible; } }

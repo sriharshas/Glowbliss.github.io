@@ -1,25 +1,35 @@
 /* ===== Glow Bliss — booking.js =====
-   Works on the Dutch (/book.html) and English (/en/book.html) booking pages.
-   The message sent to the salon is always in English, with the salon's own menu names. */
+   Three-step booking on the Dutch (/book.html) and English (/en/book.html) pages:
+   1. treatments (category tabs)  2. date, then time  3. details and send via WhatsApp or SMS.
+   The message sent to the salon is always in English, with the salon's own menu names.
+   The terms are accepted in the popup from terms-gate.js before this page is used. */
 const SALON_NUMBER = "31633343093";
 const LANG = (document.documentElement.lang || "nl").slice(0, 2) === "en" ? "en" : "nl";
 
 const TXT = {
   nl: {
-    none: "Nog geen behandelingen", pick: "Kies hierboven je behandelingen", next: "Kies nu een datum en tijd",
+    none: "Nog geen behandelingen", pick: "Kies je behandelingen", next1: "Volgende: datum en tijd",
+    next2: "Kies een datum en tijd", ready: "Klaar om te versturen",
     selected: n => `${n} behandeling${n > 1 ? "en" : ""} gekozen`, from: "vanaf",
     tomorrow: "Morgen", dows: ["zo", "ma", "di", "wo", "do", "vr", "za"],
+    dowsLong: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"],
     mons: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
-    wax: "Twijfel je tussen Rica en Braziliaans? Kies er één en zet het in je bericht bij stap 4 – we adviseren je.",
-    loadErr: "De behandelingen konden niet worden geladen. Vernieuw de pagina."
+    times: d => `Tijden op ${d}`, waxTab: "Harsen", at: "om",
+    wax: "Twijfel je tussen Rica en Braziliaans? Kies er één en zet het in je bericht bij stap 3 – we adviseren je.",
+    loadErr: "De behandelingen konden niet worden geladen. Vernieuw de pagina.",
+    stepOf: (n) => `Stap ${n} van 3`
   },
   en: {
-    none: "No services yet", pick: "Pick your services above", next: "Now pick a date and time",
+    none: "No services yet", pick: "Pick your services", next1: "Next: date and time",
+    next2: "Pick a date and time", ready: "Ready to send",
     selected: n => `${n} service${n > 1 ? "s" : ""} selected`, from: "from",
     tomorrow: "Tomorrow", dows: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    dowsLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     mons: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    wax: "Not sure whether to pick Rica or Brazilian? Choose either one and mention it in your message in step 4 — we'll advise you.",
-    loadErr: "Error loading services. Please refresh the page."
+    times: d => `Times on ${d}`, waxTab: "Waxing", at: "at",
+    wax: "Not sure whether to pick Rica or Brazilian? Choose either one and mention it in your message in step 3 — we'll advise you.",
+    loadErr: "Error loading services. Please refresh the page.",
+    stepOf: (n) => `Step ${n} of 3`
   }
 }[LANG];
 
@@ -28,23 +38,48 @@ const DOWS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // ─── App state ────────────────────────────────────────────────────────────────
-// Each selected service is { name, category } in English (the salon's menu names).
-// Names repeat across categories (e.g. "Full Face"), so always match on both.
-const state = { services: [], date: null, dateLabel: null, time: null };
+// Each selected service is { name, category, shown } — name/category in English (sent to the salon),
+// shown in the page language. Names repeat across categories (e.g. "Full Face"), so match on both.
+const state = { services: [], date: null, dateLabel: null, time: null, step: 1 };
+const $ = id => document.getElementById(id);
 
-// ─── Load services from rate_card.json and render ────────────────────────────
+// ─── Step 1: treatments with category tabs ───────────────────────────────────
 async function initBooking() {
   try {
     const response = await fetch("/rate_card.json");
     if (!response.ok) throw new Error("Failed to load rate_card.json");
     const rateCard = await response.json();
 
-    const container = document.getElementById("serviceContainer");
+    const container = $("serviceContainer");
+    const tabs = $("catTabs");
     container.innerHTML = "";
+    tabs.innerHTML = "";
+    const tabKeys = [];
 
     Object.entries(rateCard).forEach(([categoryKey, categoryData]) => {
+      // Rica and Brazilian waxing share one tab
+      const tabKey = categoryKey.startsWith("waxing") ? "waxing" : categoryKey;
+      if (!tabKeys.includes(tabKey)) {
+        tabKeys.push(tabKey);
+        const short = { facials: LANG === "nl" ? "Gezicht" : "Facials", hydra_facial: "Hydra Facial" };
+        const label = tabKey === "waxing" ? TXT.waxTab : short[tabKey]
+          || ((LANG === "nl" && categoryData.name_nl) ? categoryData.name_nl : categoryData.name);
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "cat-tab";
+        tab.id = `tab-${tabKey}`;
+        tab.dataset.tab = tabKey;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", "serviceContainer");
+        tab.innerHTML = `<span></span><b class="cat-count" hidden></b>`;
+        tab.querySelector("span").textContent = label;
+        tab.addEventListener("click", () => selectTab(tabKey));
+        tabs.appendChild(tab);
+      }
+
       const wrap = document.createElement("div");
       wrap.className = "svc-group";
+      wrap.dataset.tab = tabKey;
 
       const h = document.createElement("h3");
       h.textContent = (LANG === "nl" && categoryData.name_nl) ? categoryData.name_nl : categoryData.name;
@@ -63,6 +98,7 @@ async function initBooking() {
         const name = serviceData.name;              // English menu name (sent to the salon)
         const category = categoryData.name;         // English category (sent to the salon)
         const shown = LANG === "nl" ? (serviceData.name_nl || name) : (serviceData.name_en || name);
+        const shownCat = (LANG === "nl" && categoryData.name_nl) ? categoryData.name_nl : categoryData.name;
 
         const label = document.createElement("label");
         label.className = "svc-chip";
@@ -74,45 +110,77 @@ async function initBooking() {
         input.addEventListener("change", () => {
           label.classList.toggle("checked", input.checked);
           if (input.checked) {
-            state.services.push({ name, category });
+            state.services.push({ name, category, shown, shownCat, tab: tabKey });
+            $("errServices").classList.remove("show");
           } else {
             state.services = state.services.filter(s => !(s.name === name && s.category === category));
           }
+          updateCounts();
           updateSummary();
         });
         opts.appendChild(label);
       });
-
       wrap.appendChild(opts);
 
-      // One waxing note, shown once after the last waxing group
       if (categoryKey === "waxing_brazilian") {
         const note = document.createElement("p");
         note.className = "price-note booking-note";
-        note.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span>`;
+        note.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span>`;
         note.querySelector("span").textContent = TXT.wax;
         wrap.appendChild(note);
       }
-
       container.appendChild(wrap);
     });
 
+    container.setAttribute("role", "tabpanel");
+    // Arrow keys move between tabs
+    tabs.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const list = [...tabs.querySelectorAll(".cat-tab")];
+      const i = list.indexOf(document.activeElement);
+      if (i < 0) return;
+      const next = list[(i + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length];
+      next.focus(); next.click();
+    });
+    selectTab(tabKeys[0]);
     renderDates();
-    generateTimeSlots(false);
+    updateSummary();
   } catch (error) {
     console.error("Error loading rate_card.json:", error);
     const p = document.createElement("p");
     p.style.cssText = "color:#d95f5f;padding:1rem";
     p.textContent = TXT.loadErr;
-    document.getElementById("serviceContainer").replaceChildren(p);
+    $("serviceContainer").replaceChildren(p);
   }
+}
+
+function selectTab(key) {
+  document.querySelectorAll(".cat-tab").forEach(t => {
+    const on = t.dataset.tab === key;
+    t.classList.toggle("is-active", on);
+    t.setAttribute("aria-selected", on ? "true" : "false");
+    t.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll(".svc-group").forEach(g => { g.hidden = g.dataset.tab !== key; });
+  $("serviceContainer").setAttribute("aria-labelledby", `tab-${key}`);
+  const active = document.querySelector(`.cat-tab[data-tab="${key}"]`);
+  active?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
+function updateCounts() {
+  document.querySelectorAll(".cat-tab").forEach(t => {
+    const n = state.services.filter(s => s.tab === t.dataset.tab).length;
+    const b = t.querySelector(".cat-count");
+    b.hidden = n === 0;
+    b.textContent = n;
+  });
 }
 
 initBooking();
 
-// ─── Render dates (next 15 days) ─────────────────────────────────────────────
+// ─── Step 2: dates (next 15 days), then times ────────────────────────────────
 function renderDates() {
-  const dateGrid = document.getElementById("dateGrid");
+  const dateGrid = $("dateGrid");
   dateGrid.innerHTML = "";
   for (let i = 1; i <= 15; i++) {
     const d = new Date();
@@ -124,7 +192,7 @@ function renderDates() {
     card.tabIndex = 0;
     const label = i === 1 ? TXT.tomorrow : TXT.dows[d.getDay()];
     card.innerHTML = `<div class="dow">${label}</div><div class="dnum">${d.getDate()}</div><div class="mon">${TXT.mons[d.getMonth()]}</div>`;
-    card.setAttribute("aria-label", `${TXT.dows[d.getDay()]} ${d.getDate()} ${TXT.mons[d.getMonth()]}`);
+    card.setAttribute("aria-label", `${TXT.dowsLong[d.getDay()]} ${d.getDate()} ${TXT.mons[d.getMonth()]}`);
     const english = `${DOWS_EN[d.getDay()]} ${d.getDate()} ${MONS_EN[d.getMonth()]} ${d.getFullYear()}`;
     const local = `${TXT.dows[d.getDay()]} ${d.getDate()} ${TXT.mons[d.getMonth()]} ${d.getFullYear()}`;
     const choose = () => {
@@ -133,9 +201,15 @@ function renderDates() {
       card.setAttribute("aria-pressed", "true");
       state.date = english;
       state.dateLabel = local;
+      $("errDate").classList.remove("show");
       const isWeekend = d.getDay() === 0 || d.getDay() === 6;
       generateTimeSlots(isWeekend);
+      $("timeHead").textContent = TXT.times(`${TXT.dowsLong[d.getDay()]} ${d.getDate()} ${TXT.mons[d.getMonth()]}`);
+      $("timePlaceholder").hidden = true;
+      $("timeWrap").hidden = false;
       updateSummary();
+      // On phones, bring the times into view
+      if (window.innerWidth < 900) $("timeHead").scrollIntoView({ behavior: "smooth", block: "start" });
     };
     card.addEventListener("click", choose);
     card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
@@ -143,9 +217,8 @@ function renderDates() {
   }
 }
 
-// ─── Render time slots ────────────────────────────────────────────────────────
 function generateTimeSlots(isWeekend) {
-  const timeGrid = document.getElementById("timeGrid");
+  const timeGrid = $("timeGrid");
   timeGrid.innerHTML = "";
   state.time = null; // slots are re-rendered, so any previous pick is cleared
   const startHour = isWeekend ? 10 : 14;
@@ -163,6 +236,7 @@ function generateTimeSlots(isWeekend) {
         card.classList.add("checked");
         card.setAttribute("aria-pressed", "true");
         state.time = t;
+        $("errTime").classList.remove("show");
         updateSummary();
       };
       card.addEventListener("click", choose);
@@ -172,37 +246,90 @@ function generateTimeSlots(isWeekend) {
   }
 }
 
-// ─── Summary bar ─────────────────────────────────────────────────────────────
-function updateSummary() {
-  const n = state.services.length;
-  document.getElementById("sumTotal").textContent = n === 0 ? TXT.none : TXT.selected(n);
-  const parts = [];
-  if (state.dateLabel) parts.push(state.dateLabel);
-  if (state.time) parts.push(state.time);
-  document.getElementById("sumText").textContent =
-    parts.length ? parts.join(" · ") : (n === 0 ? TXT.pick : TXT.next);
+// ─── Steps ───────────────────────────────────────────────────────────────────
+function validStep(n) {
+  if (n === 1) {
+    const ok = state.services.length > 0;
+    $("errServices").classList.toggle("show", !ok);
+    return ok;
+  }
+  if (n === 2) {
+    $("errDate").classList.toggle("show", !state.date);
+    $("errTime").classList.toggle("show", !!state.date && !state.time);
+    return !!(state.date && state.time);
+  }
+  return true;
 }
 
-// ─── Shared validation ────────────────────────────────────────────────────────
-function validateBooking() {
-  let ok = true;
-  toggleErr("errServices", state.services.length === 0); if (!state.services.length) ok = false;
-  toggleErr("errDate", !state.date); if (!state.date) ok = false;
-  toggleErr("errTime", !state.time); if (!state.time) ok = false;
-  const terms = document.getElementById("termsOk");
-  const termsOk = !terms || terms.checked;
-  toggleErr("errTerms", !termsOk); if (!termsOk) ok = false;
-  if (!ok) document.querySelector(".err.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
-  return ok;
+function showStep(n, push = true, scroll = true) {
+  state.step = n;
+  document.querySelectorAll(".wiz-step").forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
+  document.querySelectorAll(".wiz-progress li").forEach(li => {
+    const k = Number(li.dataset.for);
+    li.classList.toggle("is-current", k === n);
+    li.classList.toggle("is-done", k < n);
+    if (k === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+  });
+  $("wizBack").hidden = n === 1;
+  $("wizNext").hidden = n === 3;
+  $("sendActions").hidden = n !== 3;
+  const priv = document.querySelector(".privacy-notice");
+  if (priv) priv.hidden = n !== 3;
+  if (n === 3) renderSummaryCard();
+  updateSummary();
+  if (push) history.pushState({ step: n }, "", `#stap-${n}`);
+  if (!scroll) return;
+  window.scrollTo({ top: document.querySelector(".wiz-progress").offsetTop - 90, behavior: "smooth" });
+  $(`h-step${n}`).focus({ preventScroll: true });
 }
-function toggleErr(id, show) { document.getElementById(id).classList.toggle("show", show); }
+
+$("wizNext").addEventListener("click", () => {
+  if (!validStep(state.step)) {
+    document.querySelector(".wiz-step:not([hidden]) .err.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  showStep(state.step + 1);
+});
+$("wizBack").addEventListener("click", () => history.back());
+document.querySelectorAll(".wiz-edit").forEach(b => b.addEventListener("click", () => showStep(Number(b.dataset.goto))));
+// Browser / phone back button moves between steps
+window.addEventListener("popstate", e => {
+  const n = (e.state && e.state.step) || 1;
+  if (n > 1 && !validStep(1)) return showStep(1, false, false);
+  if (n > 2 && !validStep(2)) return showStep(2, false);
+  showStep(n, false);
+});
+history.replaceState({ step: 1 }, "", location.pathname);
+
+// ─── Summary bar and step-3 overview ─────────────────────────────────────────
+function updateSummary() {
+  const n = state.services.length;
+  $("sumTotal").textContent = n === 0 ? TXT.none : TXT.selected(n);
+  let text;
+  if (state.step === 1) text = n === 0 ? TXT.pick : TXT.next1;
+  else if (state.step === 2) text = (state.dateLabel && state.time) ? `${state.dateLabel} · ${state.time}` : (state.dateLabel || TXT.next2);
+  else text = `${state.dateLabel} · ${state.time}`;
+  $("sumText").textContent = text;
+}
+
+function renderSummaryCard() {
+  const ul = document.createElement("ul");
+  state.services.forEach(s => {
+    const li = document.createElement("li");
+    li.textContent = `${s.shownCat} — ${s.shown}`;
+    ul.appendChild(li);
+  });
+  $("sumServices").replaceChildren(ul);
+  const when = state.dateLabel ? `${state.dateLabel} ${TXT.at} ${state.time}` : "";
+  $("sumWhen").textContent = when;
+}
 
 // ─── Build the booking message (shared by WhatsApp and SMS) ───────────────────
 // bold = true adds WhatsApp *bold* formatting; SMS gets plain text.
 function buildMessage(bold) {
   const b = t => bold ? `*${t}*` : t;
-  const name = document.getElementById("custName").value.trim();
-  const note = document.getElementById("custNote").value.trim();
+  const name = $("custName").value.trim();
+  const note = $("custNote").value.trim();
 
   let msg = `${b("New Appointment Request — Glow Bliss")}\n\n`;
   if (name) msg += `${b("Name:")} ${name}\n`;
@@ -214,9 +341,16 @@ function buildMessage(bold) {
   return msg;
 }
 
+function readyToSend() {
+  if (!validStep(1)) { showStep(1); return false; }
+  if (!validStep(2)) { showStep(2); return false; }
+  if (window.gbTermsAccepted && !window.gbTermsAccepted()) { window.gbOpenTerms && window.gbOpenTerms(); return false; }
+  return true;
+}
+
 // ─── WhatsApp submit ──────────────────────────────────────────────────────────
-document.getElementById("submitWa").addEventListener("click", () => {
-  if (!validateBooking()) return;
+$("submitWa").addEventListener("click", () => {
+  if (!readyToSend()) return;
   window.open(`https://wa.me/${SALON_NUMBER}?text=${encodeURIComponent(buildMessage(true))}`, "_blank");
 });
 
@@ -226,13 +360,11 @@ function isAppleMobile() {
   const ua = navigator.userAgent || "";
   return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
-document.getElementById("submitSms").addEventListener("click", () => {
-  if (!validateBooking()) return;
+$("submitSms").addEventListener("click", () => {
+  if (!readyToSend()) return;
   const sep = isAppleMobile() ? "&" : "?";
   window.location.href = `sms:+${SALON_NUMBER}${sep}body=${encodeURIComponent(buildMessage(false))}`;
 });
 
-// Hide the terms error as soon as the box is ticked
-document.getElementById("termsOk")?.addEventListener("change", e => {
-  if (e.target.checked) toggleErr("errTerms", false);
-});
+// Start on step 1 without adding a history entry
+showStep(1, false, false);
