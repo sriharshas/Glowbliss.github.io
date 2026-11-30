@@ -1,0 +1,56 @@
+# Tells Bing (and other IndexNow search engines) about changed pages after every push.
+# Run it by hand from the Actions tab ("Run workflow") to submit every page in the sitemap.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.html", "sitemap.xml", ".github/workflows/indexnow.yml"]
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Wait for GitHub Pages to publish the new version
+        if: github.event_name == 'push'
+        run: sleep 120
+
+      - name: Submit URLs to IndexNow
+        env:
+          KEY: 6314de48d690a92c66b689c276a232ec
+          HOST: www.glowbliss-beautyparlour.nl
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          SITE="https://$HOST"
+          all_urls() { grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//'; }
+
+          if [ "$EVENT" = "workflow_dispatch" ] || git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -q '^.github/workflows/indexnow.yml$' || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            # Manual run, first run or workflow changed: send every page in the sitemap
+            all_urls > urls.txt
+          else
+            : > urls.txt
+            git diff --name-only --diff-filter=ACMRD "$BEFORE" HEAD -- '*.html' | while read -r f; do
+              case "$f" in 404.html) continue;; esac
+              # Skip pages that are hidden from search (privacy, terms, invoices)
+              if [ -f "$f" ] && grep -q 'name="robots" content="noindex' "$f"; then continue; fi
+              p="/$f"; p="${p%index.html}"
+              echo "$SITE$p" >> urls.txt
+            done
+          fi
+
+          sort -u urls.txt -o urls.txt
+          if [ ! -s urls.txt ]; then echo "No public pages changed."; exit 0; fi
+          echo "Submitting:"; cat urls.txt
+
+          export KEYLOC="$SITE/$KEY.txt"
+          body=$(python3 -c 'import json,os; print(json.dumps({"host":os.environ["HOST"],"key":os.environ["KEY"],"keyLocation":os.environ["KEYLOC"],"urlList":[l.strip() for l in open("urls.txt") if l.strip()]}))')
+          code=$(curl -s -o resp.txt -w '%{http_code}' -X POST "https://api.indexnow.org/indexnow"                  -H 'Content-Type: application/json; charset=utf-8' --data "$body")
+          echo "IndexNow answered HTTP $code"; cat resp.txt || true
+          case "$code" in 200|202) ;; *) exit 1;; esac
