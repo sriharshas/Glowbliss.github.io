@@ -1713,3 +1713,7 @@ html.tg-open { overflow: hidden; }
 }
 #wahanda-online-booking-widget-iframe iframe { display: block; width: 100%; height: 100% !important; border: 0; }
 .tw-note { text-align: center; max-width: 640px; margin: .6rem auto 0; }
+.tw-brand { display: flex; align-items: center; justify-content: center; gap: .7rem; padding: 1.4rem 1rem 0; }
+.tw-brand-text { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); }
+.tw-brand-text em { display: block; font-family: var(--sans); font-style: normal; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+.tw-page .tw-main { padding-top: 1.5rem; }
