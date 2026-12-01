@@ -1706,6 +1706,10 @@ html.tg-open { overflow: hidden; }
 /* ---------- TREATWELL BOOKING PAGE ---------- */
 .tw-link { margin-top: .6rem; font-size: .92rem; }
 .tw-link a, .tw-note a { color: var(--accent-text); text-decoration: underline; }
-.tw-widget { margin: 1.5rem 0 1rem; min-height: 520px; }
-.tw-widget iframe { width: 100%; border: 0; border-radius: 14px; }
+.tw-widget { margin: 1.5rem 0 1rem; }
+#wahanda-online-booking-widget-iframe {
+  height: 80vh; min-height: 620px; max-height: 1000px;
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff;
+}
+#wahanda-online-booking-widget-iframe iframe { display: block; width: 100%; height: 100% !important; border: 0; }
 .tw-note { text-align: center; max-width: 640px; margin: .6rem auto 0; }
