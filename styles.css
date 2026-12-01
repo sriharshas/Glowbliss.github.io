@@ -1702,3 +1702,10 @@ html.tg-open { overflow: hidden; }
 }
 .cat-count[hidden] { display: none; }
 @media (min-width: 700px) { .cat-tabs { flex-wrap: wrap; overflow: visible; } }
+
+/* ---------- TREATWELL BOOKING PAGE ---------- */
+.tw-link { margin-top: .6rem; font-size: .92rem; }
+.tw-link a, .tw-note a { color: var(--accent-text); text-decoration: underline; }
+.tw-widget { margin: 1.5rem 0 1rem; min-height: 520px; }
+.tw-widget iframe { width: 100%; border: 0; border-radius: 14px; }
+.tw-note { text-align: center; max-width: 640px; margin: .6rem auto 0; }
