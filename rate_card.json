@@ -171,10 +171,12 @@
       "legs": {
         "name": "Legs",
         "name_nl": "Basis pedicure (incl. onderbenen)",
-        "name_en": "Leg Pedicure"
+        "name_en": "Leg Pedicure",
+        "note": "*Without nail polish"
       },
       "french": {
-        "name": "French"
+        "name": "French",
+        "note": "*Includes Nail Polish"
       },
       "ozone": {
         "name": "Ozone",
@@ -190,10 +192,12 @@
       "hands": {
         "name": "Hands",
         "name_nl": "Basis manicure",
-        "name_en": "Classic Manicure"
+        "name_en": "Classic Manicure",
+        "note": "*Without nail polish"
       },
       "french": {
-        "name": "French"
+        "name": "French",
+        "note": "*Includes Nail Polish"
       },
       "ozone": {
         "name": "Ozone",

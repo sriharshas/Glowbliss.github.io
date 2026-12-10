@@ -15,6 +15,7 @@ const TXT = {
     dowsLong: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"],
     mons: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
     times: d => `Tijden op ${d}`, waxTab: "Harsen", at: "om",
+    polish: "Nagellak zit bij French en Ozone, niet bij de basisbehandeling.",
     wax: "Twijfel je tussen Rica en Braziliaans? Kies er één en zet het in je bericht bij stap 3 – we adviseren je.",
     loadErr: "De behandelingen konden niet worden geladen. Vernieuw de pagina.",
     stepOf: (n) => `Stap ${n} van 3`
@@ -27,6 +28,7 @@ const TXT = {
     dowsLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     mons: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     times: d => `Times on ${d}`, waxTab: "Waxing", at: "at",
+    polish: "Nail polish is included with French and Ozone, not with the basic treatment.",
     wax: "Not sure whether to pick Rica or Brazilian? Choose either one and mention it in your message in step 3 — we'll advise you.",
     loadErr: "Error loading services. Please refresh the page.",
     stepOf: (n) => `Step ${n} of 3`
@@ -122,11 +124,11 @@ async function initBooking() {
       });
       wrap.appendChild(opts);
 
-      if (categoryKey === "waxing_brazilian") {
+      if (categoryKey === "waxing_brazilian" || categoryKey === "manicure" || categoryKey === "pedicure") {
         const note = document.createElement("p");
         note.className = "price-note booking-note";
         note.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span></span>`;
-        note.querySelector("span").textContent = TXT.wax;
+        note.querySelector("span").textContent = categoryKey === "waxing_brazilian" ? TXT.wax : TXT.polish;
         wrap.appendChild(note);
       }
       container.appendChild(wrap);
