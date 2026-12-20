@@ -1667,3 +1667,45 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; }
 .terms-box.is-invalid { border-color: #a3261c; }
 .btn-submit[aria-disabled="true"] { opacity: .55; }
 .btn-submit[aria-disabled="true"]:hover { transform: none; box-shadow: none; }
+
+/* =====================================================
+   ICON & COLOUR REFINEMENT — 20 Dec 2026
+   One icon colour (deep rose), champagne stars, muted WhatsApp green,
+   no Google yellow/blue. Dusty rose stays for decoration only.
+   ===================================================== */
+:root {
+  --icon:      #8a5d50;   /* deep rose: ~5:1 on ivory */
+  --star:      #a8875a;   /* champagne */
+  --wa:        #3d7a57;   /* muted WhatsApp green: ~5:1 with white */
+  --wa-hover:  #2f6447;
+}
+
+/* Icons: all deep rose */
+.contact-list svg, .price-note svg, .ig-note svg, .field label svg,
+.booking-disclaimer svg, .map-placeholder, .faq summary::after { color: var(--icon); }
+.map-placeholder .map-title { color: var(--ink); }
+.footer-social a { color: var(--icon); }
+@media (hover: hover) {
+  .footer-social a:hover { color: var(--ink); border-color: var(--ink); }
+  .contact-list a:hover, .footer-nav a:hover, .back-link:hover, .lang-switch:hover { color: var(--ink); }
+}
+.mc-call svg { color: var(--icon); }
+
+/* Google: one-colour G, champagne stars, deep-rose link */
+.gb-g path { fill: var(--ink-soft); }
+.gb-stars, .gbl-stars, .review-card .stars, .stars { color: var(--star); }
+.gbl-cta { color: var(--accent-text); }
+.google-badge:hover, .google-badge-large:hover { border-color: var(--ink); box-shadow: none; }
+
+/* Booking-step prices and selected states use deep rose / espresso, not light rose */
+.svc-chip .price, .sd-row b, .tp-price b, .pb-from b { color: var(--accent-text); }
+.svc-chip.checked .price { color: var(--btn-fg); }
+.svc-chip:hover, .date-card:hover, .time-card:hover, .cat-tab:hover, .tp-rel:hover { border-color: var(--ink); }
+.field input:focus, .field textarea:focus { border-color: var(--ink); }
+
+/* WhatsApp: muted green, no glow */
+.wa-float, .mc-wa, .btn-wa, .btn-submit, .success-icon { background: var(--wa); color: #fff; box-shadow: none; }
+.wa-float { box-shadow: 0 6px 18px -10px rgba(0,0,0,.35); }
+@media (hover: hover) {
+  .btn-wa:hover, .btn-submit:hover, .wa-float:hover { background: var(--wa-hover); box-shadow: none; transform: none; }
+}
