@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl" data-theme="blush">
+<html lang="nl">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -254,7 +254,7 @@
       "name": "Hoe maak ik een afspraak?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Klik op ‘Afspraak maken’, kies je behandelingen, een datum en een tijd. Je verzoek opent op je telefoon als WhatsApp-bericht of sms aan ons, klaar om te versturen. We bevestigen je afspraak zo snel mogelijk."
+        "text": "Klik op ‘Afspraak maken’, kies je behandelingen, een datum en een tijd. Je verzoek opent op je telefoon als WhatsApp-bericht of sms aan ons, klaar om te versturen. We bevestigen je tijdslot binnen 2 uur na je boeking."
       }
     },
     {
@@ -322,24 +322,9 @@
 <link rel="stylesheet" href="/styles.css"/>
 </head>
 <body>
-<div class="theme-dock" id="themeDock">
-  <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Thema" title="Thema">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-    Thema
-  </button>
-  <div class="theme-panel" id="themePanel">
-    <p class="theme-label">Kies een thema</p>
-    <div class="theme-chips">
-      <button class="tc active" data-theme="blush" style="--a:#c97b7b;--b:#f9f0f0"><span class="tc-swatch"></span>Blush Rose</button>
-      <button class="tc" data-theme="midnight" style="--a:#8b6ccc;--b:#1a1228"><span class="tc-swatch"></span>Midnight Violet</button>
-      <button class="tc" data-theme="sage" style="--a:#5a7a62;--b:#f2f5f0"><span class="tc-swatch"></span>Sage Garden</button>
-      <button class="tc" data-theme="gold" style="--a:#b8892a;--b:#1c1710"><span class="tc-swatch"></span>Gold Luxe</button>
-    </div>
-  </div>
-</div>
 <header class="nav" id="topNav">
   <a href="#top" class="brand" aria-label="Glow Bliss — startpagina">
-    <span class="brand-mark">GB</span>
+    <img class="brand-logo" src="/logo-header.webp" alt="" width="47" height="48"/>
     <span class="brand-text">Glow&nbsp;Bliss</span>
   </a>
   <nav class="nav-links" aria-label="Hoofdmenu"><a href="#behandelingen">Behandelingen</a><a href="#menu">Menu</a><a href="#over-ons">Over ons</a><a href="#contact">Contact</a></nav>
@@ -359,7 +344,7 @@
   <div class="hero-bg"></div>
   <div class="hero-inner">
     <div class="hero-text reveal">
-      <p class="eyebrow">~ Almere Buiten · Alleen voor vrouwen ~</p>
+      <p class="eyebrow">Almere Buiten · Alleen voor vrouwen</p>
       <h1>Glow&nbsp;Bliss <br/><em>Beauty Parlour</em> <span class="h1-sub">Schoonheidssalon en schoonheidsspecialiste in Almere Buiten</span></h1>
       <p class="lede">Glow Bliss is een rustige, persoonlijke schoonheidssalon in Almere Buiten, alleen voor vrouwen. Als schoonheidsspecialiste doe ik elke behandeling met aandacht: wenkbrauwen threaden, harsen, gezichtsbehandelingen, manicure, pedicure en massage – met zorg en voor eerlijke prijzen.</p>
       <div class="hero-cta">
@@ -397,11 +382,6 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Threading</span><span>·</span><span>Hydra Facial</span><span>·</span><span>Harsen</span><span>·</span><span>Manicure</span><span>·</span><span>Pedicure</span><span>·</span><span>Hair Spa</span><span>·</span><span>Massage</span><span>·</span><span>Facial</span><span>·</span><span>Threading</span><span>·</span><span>Hydra Facial</span><span>·</span><span>Harsen</span><span>·</span><span>Manicure</span><span>·</span><span>Pedicure</span><span>·</span><span>Hair Spa</span><span>·</span><span>Massage</span><span>·</span><span>Facial</span><span>·</span>
-  </div>
-</div>
 
 <section class="services" id="behandelingen">
   <div class="section-head reveal">
@@ -594,7 +574,7 @@
   </div>
   <div class="faq">
     <h2 class="faq-title reveal">Veelgestelde vragen</h2>
-    <details class="reveal"><summary>Hoe maak ik een afspraak?</summary><p>Klik op ‘Afspraak maken’, kies je behandelingen, een datum en een tijd. Je verzoek opent op je telefoon als WhatsApp-bericht of sms aan ons, klaar om te versturen. We bevestigen je afspraak zo snel mogelijk.</p></details>
+    <details class="reveal"><summary>Hoe maak ik een afspraak?</summary><p>Klik op ‘Afspraak maken’, kies je behandelingen, een datum en een tijd. Je verzoek opent op je telefoon als WhatsApp-bericht of sms aan ons, klaar om te versturen. We bevestigen je tijdslot binnen 2 uur na je boeking.</p></details>
     <details class="reveal"><summary>Kan ik mijn afspraak wijzigen of annuleren?</summary><p>Ja. Wijzigen of annuleren kan tot 24 uur voor je afspraak, via WhatsApp, sms of telefoon.</p></details>
     <details class="reveal"><summary>Wordt het product getest voordat een gezichtsbehandeling begint?</summary><p>Ja. Ook als hetzelfde product eerder is gebruikt, doen we een patchtest achter het oor en wachten we 10 minuten voordat we verdergaan.</p></details>
     <details class="reveal"><summary>Is Glow Bliss alleen voor vrouwen?</summary><p>Ja, Glow Bliss is een schoonheidssalon alleen voor vrouwen.</p></details>
@@ -631,7 +611,6 @@
 <script src="/script.js"></script>
 <script src="/map.js"></script>
 <script src="/carousel.js"></script>
-<script src="/terms-gate.js"></script>
 <script src="/consent.js"></script>
 </body>
 </html>

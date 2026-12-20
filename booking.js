@@ -2,7 +2,7 @@
    Three-step booking on the Dutch (/book.html) and English (/en/book.html) pages:
    1. treatments (category tabs)  2. date, then time  3. details and send via WhatsApp or SMS.
    The message sent to the salon is always in English, with the salon's own menu names.
-   The terms are accepted in the popup from terms-gate.js before this page is used. */
+   Step 3 has a required terms checkbox; the request can only be sent once it is ticked. */
 const SALON_NUMBER = "31633343093";
 const LANG = (document.documentElement.lang || "nl").slice(0, 2) === "en" ? "en" : "nl";
 
@@ -346,8 +346,25 @@ function buildMessage(bold) {
 function readyToSend() {
   if (!validStep(1)) { showStep(1); return false; }
   if (!validStep(2)) { showStep(2); return false; }
-  if (window.gbTermsAccepted && !window.gbTermsAccepted()) { window.gbOpenTerms && window.gbOpenTerms(); return false; }
+  const terms = $("termsOk");
+  if (terms && !terms.checked) {
+    $("errTerms").classList.add("show");
+    $("termsBox").classList.add("is-invalid");
+    $("termsBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    terms.focus({ preventScroll: true });
+    return false;
+  }
   return true;
+}
+
+// Terms checkbox (step 3): clear the error once ticked
+if ($("termsOk")) {
+  $("termsOk").addEventListener("change", () => {
+    const ok = $("termsOk").checked;
+    if (ok) { $("errTerms").classList.remove("show"); $("termsBox").classList.remove("is-invalid"); }
+    document.querySelectorAll("#sendActions .btn-submit").forEach(b => b.setAttribute("aria-disabled", String(!ok)));
+  });
+  document.querySelectorAll("#sendActions .btn-submit").forEach(b => b.setAttribute("aria-disabled", "true"));
 }
 
 // ─── WhatsApp submit ──────────────────────────────────────────────────────────

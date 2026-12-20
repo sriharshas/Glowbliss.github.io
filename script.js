@@ -30,44 +30,5 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 const yr = document.getElementById('year');
 if (yr) yr.textContent = new Date().getFullYear();
 
-// ---- Theme switcher ----
-const THEME_KEY = 'gb_theme';
-const dock = document.getElementById('themeDock');
-const toggleBtn = document.getElementById('themeToggleBtn');
-const chips = document.querySelectorAll('.tc');
-
-function applyTheme(name) {
-  document.documentElement.setAttribute('data-theme', name);
-  localStorage.setItem(THEME_KEY, name);
-  chips.forEach(c => c.classList.toggle('active', c.dataset.theme === name));
-}
-
-// Restore saved theme
-const savedTheme = localStorage.getItem(THEME_KEY);
-if (savedTheme) applyTheme(savedTheme);
-
-// Toggle panel
-if (toggleBtn && dock) {
-  toggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    dock.classList.toggle('open');
-  });
-  document.addEventListener('click', (e) => {
-    if (!dock.contains(e.target)) dock.classList.remove('open');
-  });
-}
-
-// Theme chip clicks
-chips.forEach(chip => {
-  chip.addEventListener('click', () => {
-    applyTheme(chip.dataset.theme);
-    dock.classList.remove('open');
-  });
-});
-
-// Also sync theme on booking page
-const bookDoc = document.querySelector('html');
-if (bookDoc && !document.getElementById('themeDock')) {
-  const t = localStorage.getItem(THEME_KEY);
-  if (t) bookDoc.setAttribute('data-theme', t);
-}
+// ---- Old theme choice: the site now has one fixed look ----
+try { localStorage.removeItem('gb_theme'); } catch (e) {}

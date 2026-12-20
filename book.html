@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl" data-theme="blush">
+<html lang="nl">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -56,7 +56,7 @@
 
 <header class="nav" id="topNav">
   <a href="/" class="brand" aria-label="Glow Bliss — startpagina">
-    <span class="brand-mark">GB</span>
+    <img class="brand-logo" src="/logo-header.webp" alt="" width="47" height="48"/>
     <span class="brand-text">Glow&nbsp;Bliss</span>
   </a>
   <nav class="nav-links" aria-label="Hoofdmenu"><a href="/#behandelingen">Behandelingen</a><a href="/#menu">Menu</a><a href="/#contact">Contact</a></nav>
@@ -98,7 +98,7 @@
     <h2 id="h-step2" class="wiz-title" tabindex="-1">Kies een datum en tijd</h2>
     <div class="booking-disclaimer">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      <div><strong>Let op:</strong> je afspraakverzoek is <strong>voorlopig</strong> totdat we het bevestigen. De getoonde datums en tijden zijn niet gegarandeerd – je afspraak staat vast zodra we via WhatsApp of sms hebben bevestigd.</div>
+      <div><strong>Let op:</strong> je afspraakverzoek is <strong>voorlopig</strong> totdat we het bevestigen. <strong>We bevestigen je tijdslot binnen 2 uur na je boeking</strong> via WhatsApp of sms. De getoonde datums en tijden zijn niet gegarandeerd – je afspraak staat vast zodra we via WhatsApp of sms hebben bevestigd.</div>
     </div>
     <h3 class="wiz-sub">Datum</h3>
     <div class="date-grid" id="dateGrid"></div>
@@ -122,7 +122,16 @@
     <h3 class="wiz-sub">Je gegevens <span class="step-opt">(optioneel)</span></h3>
     <div class="field"><label for="custName">Je naam</label><input type="text" id="custName" placeholder="Bijv. Priya" autocomplete="name"/></div>
     <div class="field"><label for="custNote">Bericht voor ons</label><textarea id="custNote" rows="3" placeholder="Wensen of iets wat we moeten weten?"></textarea></div>
-    <p class="terms-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> <span>Je bent akkoord gegaan met de <a href="voorwaarden.html" target="_blank" rel="noopener">algemene voorwaarden</a>.</span></p>
+    <div class="terms-box" id="termsBox">
+      <h3 class="wiz-sub">Algemene voorwaarden</h3>
+      <ul class="terms-points">
+        <li>Kosteloos annuleren of verplaatsen tot <strong>24 uur</strong> vooraf.</li>
+        <li>Later annuleren of niet komen: we kunnen <strong>25%</strong> van de prijs in rekening brengen.</li>
+        <li>Je afspraak staat pas vast als wij hem hebben <strong>bevestigd</strong>. Dat doen we <strong>binnen 2 uur</strong> na je boeking.</li>
+      </ul>
+      <label class="terms-label" for="termsOk"><input type="checkbox" id="termsOk" required aria-describedby="errTerms"/> <span>Ik heb de <a href="voorwaarden.html" target="_blank" rel="noopener">algemene voorwaarden</a> gelezen en ga akkoord. <span class="req">(verplicht)</span></span></label>
+      <p class="err" id="errTerms" role="alert">Vink aan dat je akkoord gaat met de algemene voorwaarden om je verzoek te versturen.</p>
+    </div>
   </section>
 
   <div class="summary-bar wiz-bar" id="summaryBar">
@@ -156,7 +165,6 @@
 </footer>
 <script src="/script.js"></script>
 <script src="/booking.js"></script>
-<script src="/terms-gate.js"></script>
 <script src="/consent.js"></script>
 </body>
 </html>

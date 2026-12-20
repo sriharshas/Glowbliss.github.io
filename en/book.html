@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="blush">
+<html lang="en">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -56,7 +56,7 @@
 
 <header class="nav" id="topNav">
   <a href="/en/" class="brand" aria-label="Glow Bliss — home">
-    <span class="brand-mark">GB</span>
+    <img class="brand-logo" src="/logo-header.webp" alt="" width="47" height="48"/>
     <span class="brand-text">Glow&nbsp;Bliss</span>
   </a>
   <nav class="nav-links" aria-label="Main menu"><a href="/en/#services">Services</a><a href="/en/#menu">Menu</a><a href="/en/#contact">Contact</a></nav>
@@ -98,7 +98,7 @@
     <h2 id="h-step2" class="wiz-title" tabindex="-1">Pick a date and time</h2>
     <div class="booking-disclaimer">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      <div><strong>Please note:</strong> Your appointment request is <strong>tentative</strong> until we confirm it. The date and time slots shown are not guaranteed — confirmation via WhatsApp or SMS is required to secure your booking.</div>
+      <div><strong>Please note:</strong> Your appointment request is <strong>tentative</strong> until we confirm it. <strong>We confirm your time slot within 2 hours of booking</strong> via WhatsApp or SMS. The date and time slots shown are not guaranteed — confirmation via WhatsApp or SMS is required to secure your booking.</div>
     </div>
     <h3 class="wiz-sub">Date</h3>
     <div class="date-grid" id="dateGrid"></div>
@@ -122,7 +122,16 @@
     <h3 class="wiz-sub">Your details <span class="step-opt">(optional)</span></h3>
     <div class="field"><label for="custName">Your name</label><input type="text" id="custName" placeholder="E.g. Priya" autocomplete="name"/></div>
     <div class="field"><label for="custNote">Message for us</label><textarea id="custNote" rows="3" placeholder="Any preferences or things we should know?"></textarea></div>
-    <p class="terms-note"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;margin-top:1px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> <span>You have agreed to the <a href="terms.html" target="_blank" rel="noopener">terms &amp; conditions</a>.</span></p>
+    <div class="terms-box" id="termsBox">
+      <h3 class="wiz-sub">Terms &amp; conditions</h3>
+      <ul class="terms-points">
+        <li>Cancel or reschedule free of charge up to <strong>24 hours</strong> before.</li>
+        <li>Cancelling later or not showing up: we may charge <strong>25%</strong> of the treatment price.</li>
+        <li>Your appointment is only fixed once we have <strong>confirmed</strong> it. We do this <strong>within 2 hours</strong> of your booking.</li>
+      </ul>
+      <label class="terms-label" for="termsOk"><input type="checkbox" id="termsOk" required aria-describedby="errTerms"/> <span>I have read the <a href="terms.html" target="_blank" rel="noopener">terms &amp; conditions</a> and agree. <span class="req">(required)</span></span></label>
+      <p class="err" id="errTerms" role="alert">Please tick the box to agree to the terms &amp; conditions before sending your request.</p>
+    </div>
   </section>
 
   <div class="summary-bar wiz-bar" id="summaryBar">
@@ -156,7 +165,6 @@
 </footer>
 <script src="/script.js"></script>
 <script src="/booking.js"></script>
-<script src="/terms-gate.js"></script>
 <script src="/consent.js"></script>
 </body>
 </html>
