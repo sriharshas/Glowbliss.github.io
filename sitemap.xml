@@ -30,37 +30,100 @@
   </url>
   <url>
     <loc>https://www.glowbliss-beautyparlour.nl/wenkbrauwen-threaden-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/wenkbrauwen-threaden-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/threading-almere.html"/>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.glowbliss-beautyparlour.nl/harsen-almere.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/harsen-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/waxing-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.glowbliss-beautyparlour.nl/gezichtsbehandeling-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/gezichtsbehandeling-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/facial-almere.html"/>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.glowbliss-beautyparlour.nl/hydrafacial-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/hydrafacial-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/hydra-facial-almere.html"/>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.glowbliss-beautyparlour.nl/manicure-pedicure-almere.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/manicure-pedicure-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/manicure-pedicure-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.glowbliss-beautyparlour.nl/knippen-haarverzorging-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/knippen-haarverzorging-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/ladies-haircut-almere.html"/>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.glowbliss-beautyparlour.nl/massage-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/massage-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/massage-almere.html"/>
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.glowbliss-beautyparlour.nl/en/threading-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/wenkbrauwen-threaden-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/threading-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.glowbliss-beautyparlour.nl/en/waxing-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/harsen-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/waxing-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.glowbliss-beautyparlour.nl/en/facial-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/gezichtsbehandeling-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/facial-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.glowbliss-beautyparlour.nl/en/hydra-facial-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/hydrafacial-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/hydra-facial-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.glowbliss-beautyparlour.nl/en/manicure-pedicure-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/manicure-pedicure-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/manicure-pedicure-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.glowbliss-beautyparlour.nl/en/ladies-haircut-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/knippen-haarverzorging-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/ladies-haircut-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.glowbliss-beautyparlour.nl/en/massage-almere.html</loc>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.glowbliss-beautyparlour.nl/massage-almere.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.glowbliss-beautyparlour.nl/en/massage-almere.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
