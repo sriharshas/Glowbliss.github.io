@@ -14,6 +14,7 @@ const TXT = {
     tomorrow: "Morgen", dows: ["zo", "ma", "di", "wo", "do", "vr", "za"],
     dowsLong: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"],
     mons: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+    full: "Op deze dag zijn online geen tijden meer vrij. Kies een andere dag, of bel of WhatsApp ons.",
     times: d => `Tijden op ${d}`, waxTab: "Harsen", at: "om",
     polish: "Nagellak zit bij French en Ozone, niet bij de basisbehandeling.",
     wax: "Twijfel je tussen Rica en Braziliaans? Kies er één en zet het in je bericht bij stap 3 – we adviseren je.",
@@ -27,6 +28,7 @@ const TXT = {
     tomorrow: "Tomorrow", dows: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     dowsLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     mons: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    full: "No online times left on this day. Pick another day, or call or WhatsApp us.",
     times: d => `Times on ${d}`, waxTab: "Waxing", at: "at",
     polish: "Nail polish is included with French and Ozone, not with the basic treatment.",
     wax: "Not sure whether to pick Rica or Brazilian? Choose either one and mention it in your message in step 3 — we'll advise you.",
@@ -145,6 +147,7 @@ async function initBooking() {
       next.focus(); next.click();
     });
     selectTab(tabKeys[0]);
+    await loadBusyTimes();
     renderDates();
     updateSummary();
   } catch (error) {
@@ -178,7 +181,34 @@ function updateCounts() {
   });
 }
 
-initBooking();
+
+// ─── Opening hours and busy times ────────────────────────────────────────────
+// Bookable start times run every 30 minutes; the last one is 30 minutes before closing.
+const HOURS = { weekday: ["09:00", "20:00"], weekend: ["09:00", "21:00"] };
+// busy-times.json: { "YYYY-MM-DD": [["from", "to"], ...] }. Times only, never customer details.
+// If it cannot be loaded, all times show and the salon still confirms by hand.
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const toTime = n => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+const dateKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+let busyTimes = {};
+
+async function loadBusyTimes() {
+  try {
+    const r = await fetch("/busy-times.json", { cache: "no-cache" });
+    if (r.ok) busyTimes = await r.json();
+  } catch (e) { console.error("Error loading busy-times.json:", e); }
+}
+
+function freeTimes(d) {
+  const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+  const [open, close] = HOURS[isWeekend ? "weekend" : "weekday"].map(toMin);
+  const busy = (busyTimes[dateKey(d)] || []).map(([from, to]) => [toMin(from), toMin(to)]);
+  const free = [];
+  for (let t = open; t <= close - 30; t += 30) {
+    if (!busy.some(([from, to]) => t < to && t + 30 > from)) free.push(toTime(t));
+  }
+  return free;
+}
 
 // ─── Step 2: dates (next 15 days), then times ────────────────────────────────
 function renderDates() {
@@ -204,8 +234,7 @@ function renderDates() {
       state.date = english;
       state.dateLabel = local;
       $("errDate").classList.remove("show");
-      const isWeekend = d.getDay() === 0 || d.getDay() === 6;
-      generateTimeSlots(isWeekend);
+      generateTimeSlots(d);
       $("timeHead").textContent = TXT.times(`${TXT.dowsLong[d.getDay()]} ${d.getDate()} ${TXT.mons[d.getMonth()]}`);
       $("timePlaceholder").hidden = true;
       $("timeWrap").hidden = false;
@@ -219,33 +248,37 @@ function renderDates() {
   }
 }
 
-function generateTimeSlots(isWeekend) {
+function generateTimeSlots(d) {
   const timeGrid = $("timeGrid");
   timeGrid.innerHTML = "";
   state.time = null; // slots are re-rendered, so any previous pick is cleared
-  const startHour = isWeekend ? 10 : 14;
-  const endHour = isWeekend ? 20 : 19;
-  for (let h = startHour; h <= endHour; h++) {
-    [`${h}:00`, ...(h < endHour ? [`${h}:30`] : [])].forEach(t => {
-      const card = document.createElement("div");
-      card.className = "time-card";
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-pressed", "false");
-      card.tabIndex = 0;
-      card.textContent = t;
-      const choose = () => {
-        document.querySelectorAll(".time-card").forEach(c => { c.classList.remove("checked"); c.setAttribute("aria-pressed", "false"); });
-        card.classList.add("checked");
-        card.setAttribute("aria-pressed", "true");
-        state.time = t;
-        $("errTime").classList.remove("show");
-        updateSummary();
-      };
-      card.addEventListener("click", choose);
-      card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
-      timeGrid.appendChild(card);
-    });
+  const times = freeTimes(d);
+  if (!times.length) {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.style.gridColumn = "1 / -1";
+    p.textContent = TXT.full;
+    timeGrid.appendChild(p);
   }
+  times.forEach(t => {
+    const card = document.createElement("div");
+    card.className = "time-card";
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-pressed", "false");
+    card.tabIndex = 0;
+    card.textContent = t;
+    const choose = () => {
+      document.querySelectorAll(".time-card").forEach(c => { c.classList.remove("checked"); c.setAttribute("aria-pressed", "false"); });
+      card.classList.add("checked");
+      card.setAttribute("aria-pressed", "true");
+      state.time = t;
+      $("errTime").classList.remove("show");
+      updateSummary();
+    };
+    card.addEventListener("click", choose);
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
+    timeGrid.appendChild(card);
+  });
 }
 
 // ─── Steps ───────────────────────────────────────────────────────────────────
@@ -387,3 +420,5 @@ $("submitSms").addEventListener("click", () => {
 
 // Start on step 1 without adding a history entry
 showStep(1, false, false);
+
+initBooking();
