@@ -14,7 +14,9 @@ const TXT = {
     tomorrow: "Morgen", dows: ["zo", "ma", "di", "wo", "do", "vr", "za"],
     dowsLong: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"],
     mons: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
-    full: "Op deze dag zijn online geen tijden meer vrij. Kies een andere dag, of bel of WhatsApp ons.",
+    full: t => `Op deze dag is er online geen tijd vrij voor ${t}. Kies een andere dag, of bel of WhatsApp ons.`,
+    gone: t => `${t} past niet meer bij je gekozen behandelingen. Kies een nieuwe tijd.`,
+    hour: "uur", about: "ongeveer", until: "tot ongeveer",
     times: d => `Tijden op ${d}`, waxTab: "Harsen", at: "om",
     polish: "Nagellak zit bij French en Ozone, niet bij de basisbehandeling.",
     wax: "Twijfel je tussen Rica en Braziliaans? Kies er één en zet het in je bericht bij stap 3 – we adviseren je.",
@@ -28,7 +30,9 @@ const TXT = {
     tomorrow: "Tomorrow", dows: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     dowsLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     mons: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-    full: "No online times left on this day. Pick another day, or call or WhatsApp us.",
+    full: t => `There is no online time free for ${t} on this day. Pick another day, or call or WhatsApp us.`,
+    gone: t => `${t} no longer fits the services you chose. Please pick a new time.`,
+    hour: "h", about: "about", until: "until about",
     times: d => `Times on ${d}`, waxTab: "Waxing", at: "at",
     polish: "Nail polish is included with French and Ozone, not with the basic treatment.",
     wax: "Not sure whether to pick Rica or Brazilian? Choose either one and mention it in your message in step 3 — we'll advise you.",
@@ -44,13 +48,13 @@ const MONS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", 
 // ─── App state ────────────────────────────────────────────────────────────────
 // Each selected service is { name, category, shown } — name/category in English (sent to the salon),
 // shown in the page language. Names repeat across categories (e.g. "Full Face"), so match on both.
-const state = { services: [], date: null, dateLabel: null, time: null, step: 1 };
+const state = { services: [], day: null, date: null, dateLabel: null, time: null, lostTime: null, step: 1 };
 const $ = id => document.getElementById(id);
 
 // ─── Step 1: treatments with category tabs ───────────────────────────────────
 async function initBooking() {
   try {
-    const response = await fetch("/rate_card.json");
+    const response = await fetch("/rate_card.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Failed to load rate_card.json");
     const rateCard = await response.json();
 
@@ -114,12 +118,13 @@ async function initBooking() {
         input.addEventListener("change", () => {
           label.classList.toggle("checked", input.checked);
           if (input.checked) {
-            state.services.push({ name, category, shown, shownCat, tab: tabKey });
+            state.services.push({ name, category, shown, shownCat, tab: tabKey, minutes: serviceData.minutes || 30, patchTest: !!serviceData.patch_test });
             $("errServices").classList.remove("show");
           } else {
             state.services = state.services.filter(s => !(s.name === name && s.category === category));
           }
           updateCounts();
+          refreshTimes();
           updateSummary();
         });
         opts.appendChild(label);
@@ -199,15 +204,40 @@ async function loadBusyTimes() {
   } catch (e) { console.error("Error loading busy-times.json:", e); }
 }
 
+// Length of the whole appointment. "minutes" per service comes from rate_card.json (longest time).
+// Facials need one patch test per appointment, however many facials are chosen.
+const PATCH_TEST = 10;
+const CLEANUP = 10;   // between customers
+function totalMinutes() {
+  const sum = state.services.reduce((n, s) => n + s.minutes, 0);
+  return sum + (state.services.some(s => s.patchTest) ? PATCH_TEST : 0);
+}
+const endTime = () => toTime(toMin(state.time) + totalMinutes());
+function duration(n, hour) {
+  const h = Math.floor(n / 60), m = n % 60;
+  return [h ? `${h} ${hour}` : "", m ? `${m} min` : ""].filter(Boolean).join(" ");
+}
+
+// A start time is free when the whole appointment, plus cleanup before and after, fits between the
+// busy blocks and the treatment ends by closing time. Starts are every 30 minutes, plus the first
+// possible moment after each busy block so that short gaps can still be used.
 function freeTimes(d) {
   const isWeekend = d.getDay() === 0 || d.getDay() === 6;
   const [open, close] = HOURS[isWeekend ? "weekend" : "weekday"].map(toMin);
   const busy = (busyTimes[dateKey(d)] || []).map(([from, to]) => [toMin(from), toMin(to)]);
-  const free = [];
-  for (let t = open; t <= close - 30; t += 30) {
-    if (!busy.some(([from, to]) => t < to && t + 30 > from)) free.push(toTime(t));
-  }
-  return free;
+  const need = Math.max(totalMinutes(), 5);
+  const starts = new Set(busy.map(([, to]) => to + CLEANUP));
+  for (let t = open; t <= close - 30; t += 30) starts.add(t);
+  return [...starts].sort((a, b) => a - b)
+    .filter(t => t >= open && t <= close - 30 && t + need <= close)
+    .filter(t => !busy.some(([from, to]) => t < to + CLEANUP && t + need + CLEANUP > from))
+    .map(toTime);
+}
+
+// After a change of treatments: update the days and times, keep the chosen time only if it still fits
+function refreshTimes() {
+  document.querySelectorAll(".date-card").forEach(c => c.classList.toggle("is-full", !freeTimes(c.day).length));
+  if (state.day) generateTimeSlots(state.day, state.time || state.lostTime);
 }
 
 // ─── Step 2: dates (next 15 days), then times ────────────────────────────────
@@ -219,6 +249,7 @@ function renderDates() {
     d.setDate(d.getDate() + i);
     const card = document.createElement("div");
     card.className = "date-card";
+    card.day = d;
     card.setAttribute("role", "button");
     card.setAttribute("aria-pressed", "false");
     card.tabIndex = 0;
@@ -231,6 +262,7 @@ function renderDates() {
       document.querySelectorAll(".date-card").forEach(c => { c.classList.remove("checked"); c.setAttribute("aria-pressed", "false"); });
       card.classList.add("checked");
       card.setAttribute("aria-pressed", "true");
+      state.day = d;
       state.date = english;
       state.dateLabel = local;
       $("errDate").classList.remove("show");
@@ -248,16 +280,19 @@ function renderDates() {
   }
 }
 
-function generateTimeSlots(d) {
+function generateTimeSlots(d, keep = null) {
   const timeGrid = $("timeGrid");
   timeGrid.innerHTML = "";
-  state.time = null; // slots are re-rendered, so any previous pick is cleared
+  state.time = null; // slots are re-rendered, so any previous pick is cleared unless it still fits
   const times = freeTimes(d);
-  if (!times.length) {
+  const lost = keep && !times.includes(keep);
+  state.lostTime = lost ? keep : null; // remembered, so it comes back if it fits again
+  if (!times.length || lost) {
     const p = document.createElement("p");
+    p.setAttribute("role", "status");
     p.className = "hint";
     p.style.gridColumn = "1 / -1";
-    p.textContent = TXT.full;
+    p.textContent = times.length ? TXT.gone(keep) : TXT.full(duration(totalMinutes(), TXT.hour));
     timeGrid.appendChild(p);
   }
   times.forEach(t => {
@@ -272,12 +307,14 @@ function generateTimeSlots(d) {
       card.classList.add("checked");
       card.setAttribute("aria-pressed", "true");
       state.time = t;
+      state.lostTime = null;
       $("errTime").classList.remove("show");
       updateSummary();
     };
     card.addEventListener("click", choose);
     card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
     timeGrid.appendChild(card);
+    if (t === keep) { card.classList.add("checked"); card.setAttribute("aria-pressed", "true"); state.time = t; }
   });
 }
 
@@ -339,7 +376,7 @@ history.replaceState({ step: 1 }, "", location.pathname);
 // ─── Summary bar and step-3 overview ─────────────────────────────────────────
 function updateSummary() {
   const n = state.services.length;
-  $("sumTotal").textContent = n === 0 ? TXT.none : TXT.selected(n);
+  $("sumTotal").textContent = n === 0 ? TXT.none : `${TXT.selected(n)} · ${TXT.about} ${duration(totalMinutes(), TXT.hour)}`;
   let text;
   if (state.step === 1) text = n === 0 ? TXT.pick : TXT.next1;
   else if (state.step === 2) text = (state.dateLabel && state.time) ? `${state.dateLabel} · ${state.time}` : (state.dateLabel || TXT.next2);
@@ -355,7 +392,7 @@ function renderSummaryCard() {
     ul.appendChild(li);
   });
   $("sumServices").replaceChildren(ul);
-  const when = state.dateLabel ? `${state.dateLabel} ${TXT.at} ${state.time}` : "";
+  const when = state.dateLabel ? `${state.dateLabel} ${TXT.at} ${state.time} ${TXT.until} ${endTime()}` : "";
   $("sumWhen").textContent = when;
 }
 

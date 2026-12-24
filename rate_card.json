@@ -6,27 +6,33 @@
     "services": {
       "eyebrows": {
         "name": "Eye Brows",
-        "name_nl": "Wenkbrauwen"
+        "name_nl": "Wenkbrauwen",
+        "minutes": 10
       },
       "upper_lip_chin": {
         "name": "Upper Lip+Chin",
-        "name_nl": "Bovenlip + kin"
+        "name_nl": "Bovenlip + kin",
+        "minutes": 10
       },
       "forehead": {
         "name": "Forehead",
-        "name_nl": "Voorhoofd"
+        "name_nl": "Voorhoofd",
+        "minutes": 5
       },
       "neck": {
         "name": "Neck",
-        "name_nl": "Hals"
+        "name_nl": "Hals",
+        "minutes": 10
       },
       "side_locks": {
         "name": "Side Locks",
-        "name_nl": "Bakkebaarden"
+        "name_nl": "Bakkebaarden",
+        "minutes": 10
       },
       "full_face": {
         "name": "Full Face",
-        "name_nl": "Hele gezicht"
+        "name_nl": "Hele gezicht",
+        "minutes": 20
       }
     }
   },
@@ -37,47 +43,58 @@
     "services": {
       "straight_cut": {
         "name": "Straight Cut",
-        "name_nl": "Recht knippen"
+        "name_nl": "Recht knippen",
+        "minutes": 10
       },
       "trimming": {
         "name": "Trimming",
-        "name_nl": "Punten knippen"
+        "name_nl": "Punten knippen",
+        "minutes": 15
       },
       "v_shape": {
         "name": "V Shape",
-        "name_nl": "V-vorm"
+        "name_nl": "V-vorm",
+        "minutes": 15
       },
       "u_shape": {
         "name": "U Shape",
-        "name_nl": "U-vorm"
+        "name_nl": "U-vorm",
+        "minutes": 10
       },
       "layered_cut": {
         "name": "Layered Cut",
-        "name_nl": "Laagjes knippen"
+        "name_nl": "Laagjes knippen",
+        "minutes": 25
       },
       "adv_layers_cut": {
         "name": "Adv. Layers Cut",
-        "name_nl": "Uitgebreide laagjes"
+        "name_nl": "Uitgebreide laagjes",
+        "minutes": 30
       },
       "feather_cut": {
-        "name": "Feather Cut"
+        "name": "Feather Cut",
+        "minutes": 25
       },
       "fringes": {
         "name": "Fringes",
-        "name_nl": "Pony knippen"
+        "name_nl": "Pony knippen",
+        "minutes": 10
       },
       "bob_aline_cut": {
         "name": "Bob A-Line Cut",
-        "name_nl": "Bob / A-lijn"
+        "name_nl": "Bob / A-lijn",
+        "minutes": 30
       },
       "normal_hair_wash": {
         "name": "Normal Hair Wash",
-        "name_nl": "Haren wassen"
+        "name_nl": "Haren wassen",
+        "minutes": 60
       },
       "hair_spa": {
         "name": "Hair Spa",
         "note": "Includes: head massage, steam, wash",
-        "name_nl": "Hair spa (haarverzorging)"
+        "name_nl": "Hair spa (haarverzorging)",
+        "minutes": 120
       }
     }
   },
@@ -88,37 +105,45 @@
     "services": {
       "back_neck": {
         "name": "Back Neck",
-        "name_nl": "Nek"
+        "name_nl": "Nek",
+        "minutes": 15
       },
       "full_back": {
         "name": "Full Back",
-        "name_nl": "Hele rug"
+        "name_nl": "Hele rug",
+        "minutes": 30
       },
       "full_face": {
         "name": "Full Face",
-        "name_nl": "Hele gezicht"
+        "name_nl": "Hele gezicht",
+        "minutes": 35
       },
       "full_hands": {
         "name": "Full Hands",
         "name_nl": "Hele armen",
-        "name_en": "Full Arms"
+        "name_en": "Full Arms",
+        "minutes": 20
       },
       "half_hands": {
         "name": "Half Hands",
         "name_nl": "Halve armen",
-        "name_en": "Half Arms"
+        "name_en": "Half Arms",
+        "minutes": 15
       },
       "full_legs": {
         "name": "Full Legs",
-        "name_nl": "Hele benen"
+        "name_nl": "Hele benen",
+        "minutes": 30
       },
       "half_legs": {
         "name": "Half Legs",
-        "name_nl": "Halve benen"
+        "name_nl": "Halve benen",
+        "minutes": 20
       },
       "under_arms": {
         "name": "Under Arms",
-        "name_nl": "Oksels"
+        "name_nl": "Oksels",
+        "minutes": 15
       }
     }
   },
@@ -129,37 +154,45 @@
     "services": {
       "back_neck": {
         "name": "Back Neck",
-        "name_nl": "Nek"
+        "name_nl": "Nek",
+        "minutes": 15
       },
       "full_back": {
         "name": "Full Back",
-        "name_nl": "Hele rug"
+        "name_nl": "Hele rug",
+        "minutes": 30
       },
       "full_face": {
         "name": "Full Face",
-        "name_nl": "Hele gezicht"
+        "name_nl": "Hele gezicht",
+        "minutes": 35
       },
       "full_hands": {
         "name": "Full Hands",
         "name_nl": "Hele armen",
-        "name_en": "Full Arms"
+        "name_en": "Full Arms",
+        "minutes": 20
       },
       "half_hands": {
         "name": "Half Hands",
         "name_nl": "Halve armen",
-        "name_en": "Half Arms"
+        "name_en": "Half Arms",
+        "minutes": 15
       },
       "full_legs": {
         "name": "Full Legs",
-        "name_nl": "Hele benen"
+        "name_nl": "Hele benen",
+        "minutes": 30
       },
       "half_legs": {
         "name": "Half Legs",
-        "name_nl": "Halve benen"
+        "name_nl": "Halve benen",
+        "minutes": 20
       },
       "under_arms": {
         "name": "Under Arms",
-        "name_nl": "Oksels"
+        "name_nl": "Oksels",
+        "minutes": 15
       }
     }
   },
@@ -172,15 +205,18 @@
         "name": "Legs",
         "name_nl": "Basis pedicure (incl. onderbenen)",
         "name_en": "Leg Pedicure",
-        "note": "*Without nail polish"
+        "note": "*Without nail polish",
+        "minutes": 50
       },
       "french": {
         "name": "French",
-        "note": "*Includes Nail Polish"
+        "note": "*Includes Nail Polish",
+        "minutes": 50
       },
       "ozone": {
         "name": "Ozone",
-        "note": "*Includes Nail Polish"
+        "note": "*Includes Nail Polish",
+        "minutes": 50
       }
     }
   },
@@ -193,15 +229,18 @@
         "name": "Hands",
         "name_nl": "Basis manicure",
         "name_en": "Classic Manicure",
-        "note": "*Without nail polish"
+        "note": "*Without nail polish",
+        "minutes": 30
       },
       "french": {
         "name": "French",
-        "note": "*Includes Nail Polish"
+        "note": "*Includes Nail Polish",
+        "minutes": 30
       },
       "ozone": {
         "name": "Ozone",
-        "note": "*Includes Nail Polish"
+        "note": "*Includes Nail Polish",
+        "minutes": 30
       }
     }
   },
@@ -211,55 +250,89 @@
     "from": 15,
     "services": {
       "basic_cleanup": {
-        "name": "Basic Cleanup"
+        "name": "Basic Cleanup",
+        "minutes": 20,
+        "patch_test": true
       },
       "fruit_cleanup": {
-        "name": "Fruit Cleanup"
+        "name": "Fruit Cleanup",
+        "minutes": 20,
+        "patch_test": true
       },
       "papaya_facial": {
-        "name": "Papaya Facial"
+        "name": "Papaya Facial",
+        "minutes": 60,
+        "patch_test": true
       },
       "silver": {
-        "name": "Silver"
+        "name": "Silver",
+        "minutes": 60,
+        "patch_test": true
       },
       "gold": {
-        "name": "Gold"
+        "name": "Gold",
+        "minutes": 60,
+        "patch_test": true
       },
       "diamond": {
-        "name": "Diamond"
+        "name": "Diamond",
+        "minutes": 60,
+        "patch_test": true
       },
       "pearl": {
-        "name": "Pearl"
+        "name": "Pearl",
+        "minutes": 60,
+        "patch_test": true
       },
       "red_wine": {
-        "name": "Red Wine"
+        "name": "Red Wine",
+        "minutes": 60,
+        "patch_test": true
       },
       "fruit": {
-        "name": "Fruit"
+        "name": "Fruit",
+        "minutes": 60,
+        "patch_test": true
       },
       "o3_seaweed": {
-        "name": "O3+ Seaweed"
+        "name": "O3+ Seaweed",
+        "minutes": 60,
+        "patch_test": true
       },
       "o3_brightening": {
-        "name": "O3+ Brightening"
+        "name": "O3+ Brightening",
+        "minutes": 60,
+        "patch_test": true
       },
       "detan_raga": {
-        "name": "Detan Raga"
+        "name": "Detan Raga",
+        "minutes": 40,
+        "patch_test": true
       },
       "detan_naturals": {
-        "name": "Detan Naturals"
+        "name": "Detan Naturals",
+        "minutes": 40,
+        "patch_test": true
       },
       "detan_o3": {
-        "name": "Detan O3"
+        "name": "Detan O3",
+        "minutes": 40,
+        "patch_test": true
       },
       "gold_cream_bleach": {
-        "name": "Gold Cream Bleach"
+        "name": "Gold Cream Bleach",
+        "minutes": 40,
+        "patch_test": true
       },
       "party_glow": {
-        "name": "Party Glow"
+        "name": "Party Glow",
+        "minutes": 40,
+        "patch_test": true
       },
       "anti_acne": {
-        "name": "Anti Acne"
+        "name": "Anti Acne",
+        "minutes": 60,
+        "patch_test": true
       }
     }
   },
@@ -271,21 +344,28 @@
       "40_mins": {
         "name": "40 Mins",
         "name_nl": "40 minuten",
-        "note": "Only specific tools suitable for face, Steam, Tan Pack"
+        "note": "Only specific tools suitable for face, Steam, Tan Pack",
+        "minutes": 40,
+        "patch_test": true
       },
       "60_mins": {
         "name": "60 Mins",
         "name_nl": "60 minuten",
-        "note": "Includes ALL tools, Steam, Tan Pack, Double Cleansing"
+        "note": "Includes ALL tools, Steam, Tan Pack, Double Cleansing",
+        "minutes": 60,
+        "patch_test": true
       },
       "90_mins": {
         "name": "90 Mins",
         "name_nl": "90 minuten",
-        "note": "Includes ALL tools, Steam, Tan Pack, Double Cleansing, Collusion Mask"
+        "note": "Includes ALL tools, Steam, Tan Pack, Double Cleansing, Collusion Mask",
+        "minutes": 90,
+        "patch_test": true
       },
       "led_light": {
         "name": "LED Light Add-on",
-        "name_nl": "LED-lamp (extra)"
+        "name_nl": "LED-lamp (extra)",
+        "minutes": 10
       }
     }
   },
@@ -296,23 +376,28 @@
     "services": {
       "head": {
         "name": "Head (30 mins)",
-        "name_nl": "Hoofdmassage (30 min)"
+        "name_nl": "Hoofdmassage (30 min)",
+        "minutes": 30
       },
       "neck_hands": {
         "name": "Neck & Hands (30 mins)",
-        "name_nl": "Nek & handen (30 min)"
+        "name_nl": "Nek & handen (30 min)",
+        "minutes": 30
       },
       "back": {
         "name": "Back Massage (40 mins)",
-        "name_nl": "Rugmassage (40 min)"
+        "name_nl": "Rugmassage (40 min)",
+        "minutes": 40
       },
       "leg": {
         "name": "Leg (30 mins)",
-        "name_nl": "Benen (30 min)"
+        "name_nl": "Benen (30 min)",
+        "minutes": 30
       },
       "full_body": {
         "name": "Full Body (60 mins)",
-        "name_nl": "Hele lichaam (60 min)"
+        "name_nl": "Hele lichaam (60 min)",
+        "minutes": 60
       }
     }
   }
