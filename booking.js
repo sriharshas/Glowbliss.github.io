@@ -11,11 +11,11 @@ const TXT = {
     none: "Nog geen behandelingen", pick: "Kies je behandelingen", next1: "Volgende: datum en tijd",
     next2: "Kies een datum en tijd", ready: "Klaar om te versturen",
     selected: n => `${n} behandeling${n > 1 ? "en" : ""} gekozen`, from: "vanaf",
-    tomorrow: "Morgen", dows: ["zo", "ma", "di", "wo", "do", "vr", "za"],
+    today: "Vandaag", tomorrow: "Morgen", dows: ["zo", "ma", "di", "wo", "do", "vr", "za"],
     dowsLong: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"],
     mons: ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
     full: t => `Op deze dag is er online geen tijd vrij voor ${t}. Kies een andere dag, of bel of WhatsApp ons.`,
-    gone: t => `${t} past niet meer bij je gekozen behandelingen. Kies een nieuwe tijd.`,
+    gone: t => `${t} is niet meer beschikbaar voor je gekozen behandelingen. Kies een nieuwe tijd.`,
     hour: "uur", about: "ongeveer", until: "tot ongeveer",
     times: d => `Tijden op ${d}`, waxTab: "Harsen", at: "om",
     polish: "Nagellak zit bij French en Ozone, niet bij de basisbehandeling.",
@@ -27,11 +27,11 @@ const TXT = {
     none: "No services yet", pick: "Pick your services", next1: "Next: date and time",
     next2: "Pick a date and time", ready: "Ready to send",
     selected: n => `${n} service${n > 1 ? "s" : ""} selected`, from: "from",
-    tomorrow: "Tomorrow", dows: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    today: "Today", tomorrow: "Tomorrow", dows: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
     dowsLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     mons: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     full: t => `There is no online time free for ${t} on this day. Pick another day, or call or WhatsApp us.`,
-    gone: t => `${t} no longer fits the services you chose. Please pick a new time.`,
+    gone: t => `${t} is no longer available for the services you chose. Please pick a new time.`,
     hour: "h", about: "about", until: "until about",
     times: d => `Times on ${d}`, waxTab: "Waxing", at: "at",
     polish: "Nail polish is included with French and Ozone, not with the basic treatment.",
@@ -208,6 +208,7 @@ async function loadBusyTimes() {
 // Facials need one patch test per appointment, however many facials are chosen.
 const PATCH_TEST = 10;
 const CLEANUP = 10;   // between customers
+const NOTICE = 120;   // minutes ahead for a same-day booking (the salon confirms within 2 hours)
 function totalMinutes() {
   const sum = state.services.reduce((n, s) => n + s.minutes, 0);
   return sum + (state.services.some(s => s.patchTest) ? PATCH_TEST : 0);
@@ -226,10 +227,13 @@ function freeTimes(d) {
   const [open, close] = HOURS[isWeekend ? "weekend" : "weekday"].map(toMin);
   const busy = (busyTimes[dateKey(d)] || []).map(([from, to]) => [toMin(from), toMin(to)]);
   const need = Math.max(totalMinutes(), 5);
+  const now = new Date();
+  if (dateKey(d) < dateKey(now)) return []; // page left open past midnight
+  const earliest = dateKey(d) === dateKey(now) ? now.getHours() * 60 + now.getMinutes() + NOTICE : 0;
   const starts = new Set(busy.map(([, to]) => to + CLEANUP));
   for (let t = open; t <= close - 30; t += 30) starts.add(t);
   return [...starts].sort((a, b) => a - b)
-    .filter(t => t >= open && t <= close - 30 && t + need <= close)
+    .filter(t => t >= earliest && t >= open && t <= close - 30 && t + need <= close)
     .filter(t => !busy.some(([from, to]) => t < to + CLEANUP && t + need + CLEANUP > from))
     .map(toTime);
 }
@@ -240,20 +244,21 @@ function refreshTimes() {
   if (state.day) generateTimeSlots(state.day, state.time || state.lostTime);
 }
 
-// ─── Step 2: dates (next 15 days), then times ────────────────────────────────
+// ─── Step 2: dates (today + 15 days), then times ───────────────────────────────
 function renderDates() {
   const dateGrid = $("dateGrid");
   dateGrid.innerHTML = "";
-  for (let i = 1; i <= 15; i++) {
+  for (let i = 0; i <= 15; i++) {
     const d = new Date();
     d.setDate(d.getDate() + i);
+    if (i === 0 && !freeTimes(d).length) continue; // nothing left today
     const card = document.createElement("div");
     card.className = "date-card";
     card.day = d;
     card.setAttribute("role", "button");
     card.setAttribute("aria-pressed", "false");
     card.tabIndex = 0;
-    const label = i === 1 ? TXT.tomorrow : TXT.dows[d.getDay()];
+    const label = i === 0 ? TXT.today : i === 1 ? TXT.tomorrow : TXT.dows[d.getDay()];
     card.innerHTML = `<div class="dow">${label}</div><div class="dnum">${d.getDate()}</div><div class="mon">${TXT.mons[d.getMonth()]}</div>`;
     card.setAttribute("aria-label", `${TXT.dowsLong[d.getDay()]} ${d.getDate()} ${TXT.mons[d.getMonth()]}`);
     const english = `${DOWS_EN[d.getDay()]} ${d.getDate()} ${MONS_EN[d.getMonth()]} ${d.getFullYear()}`;
@@ -326,6 +331,7 @@ function validStep(n) {
     return ok;
   }
   if (n === 2) {
+    if (state.time && !freeTimes(state.day).includes(state.time)) refreshTimes(); // time has passed meanwhile
     $("errDate").classList.toggle("show", !state.date);
     $("errTime").classList.toggle("show", !!state.date && !state.time);
     return !!(state.date && state.time);
