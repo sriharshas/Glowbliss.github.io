@@ -1712,3 +1712,12 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; }
 
 /* Booking: days without a start time for the chosen treatments */
 .date-card.is-full:not(.checked) { opacity: .45; }
+
+/* Tablets (iPad): show the whole 3:2 photo instead of cropping it to a tall box */
+@media (min-width: 601px) and (pointer: coarse) {
+  .hero-img .carousel { height: auto; aspect-ratio: 3 / 2; }
+}
+/* Tablets held upright: photo at full width below the text, so it is not tiny */
+@media (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) and (pointer: coarse) {
+  .hero-inner { grid-template-columns: 1fr; }
+}
