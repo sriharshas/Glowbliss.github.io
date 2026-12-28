@@ -1715,7 +1715,6 @@ h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; }
 
 /* All screens: wide 3:2 photo box, so the salon photos are not cropped to a tall box */
 .hero-img .carousel { height: auto; aspect-ratio: 3 / 2; }
-.car-note { position: absolute; top: 100%; left: 0; margin-top: .5rem; font-size: .78rem; color: var(--ink-soft); }
 /* Tablets held upright: photo at full width below the text, so it is not tiny */
 @media (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) and (pointer: coarse) {
   .hero-inner { grid-template-columns: 1fr; }
