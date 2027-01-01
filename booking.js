@@ -19,7 +19,7 @@ const TXT = {
     hour: "uur", about: "ongeveer", until: "tot ongeveer",
     times: d => `Tijden op ${d}`, waxTab: "Harsen", at: "om",
     polish: "Nagellak zit bij French en Ozone, niet bij de basisbehandeling.",
-    wax: "Brazilian beads zijn harde waxkorrels, geen bikinibehandeling: de bikinilijn en de intieme zone harsen we niet. Twijfel je tussen Rica en Brazilian beads? Kies er één en zet het in je bericht bij stap 3 – we adviseren je.",
+    wax: "Hard wax beads zijn harde waxkorrels. De bikinilijn en de intieme zone harsen we niet. Twijfel je tussen Rica en hard wax beads? Kies er één en zet het in je bericht bij stap 3 – we adviseren je.",
     loadErr: "De behandelingen konden niet worden geladen. Vernieuw de pagina.",
     stepOf: (n) => `Stap ${n} van 3`
   },
@@ -35,7 +35,7 @@ const TXT = {
     hour: "h", about: "about", until: "until about",
     times: d => `Times on ${d}`, waxTab: "Waxing", at: "at",
     polish: "Nail polish is included with French and Ozone, not with the basic treatment.",
-    wax: "Brazilian beads are hard wax beads, not a bikini treatment: we do not wax the bikini line or intimate area. Not sure whether to pick Rica or Brazilian beads? Choose either one and mention it in your message in step 3 — we'll advise you.",
+    wax: "We do not wax the bikini line or intimate area. Not sure whether to pick Rica or hard wax beads? Choose either one and mention it in your message in step 3 — we'll advise you.",
     loadErr: "Error loading services. Please refresh the page.",
     stepOf: (n) => `Step ${n} of 3`
   }
@@ -65,7 +65,7 @@ async function initBooking() {
     const tabKeys = [];
 
     Object.entries(rateCard).forEach(([categoryKey, categoryData]) => {
-      // Rica and Brazilian waxing share one tab
+      // Rica and hard wax beads share one tab
       const tabKey = categoryKey.startsWith("waxing") ? "waxing" : categoryKey;
       if (!tabKeys.includes(tabKey)) {
         tabKeys.push(tabKey);
