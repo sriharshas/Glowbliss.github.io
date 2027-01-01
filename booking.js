@@ -19,7 +19,7 @@ const TXT = {
     hour: "uur", about: "ongeveer", until: "tot ongeveer",
     times: d => `Tijden op ${d}`, waxTab: "Harsen", at: "om",
     polish: "Nagellak zit bij French en Ozone, niet bij de basisbehandeling.",
-    wax: "Twijfel je tussen Rica en Braziliaans? Kies er één en zet het in je bericht bij stap 3 – we adviseren je.",
+    wax: "Brazilian beads zijn harde waxkorrels, geen bikinibehandeling: de bikinilijn en de intieme zone harsen we niet. Twijfel je tussen Rica en Brazilian beads? Kies er één en zet het in je bericht bij stap 3 – we adviseren je.",
     loadErr: "De behandelingen konden niet worden geladen. Vernieuw de pagina.",
     stepOf: (n) => `Stap ${n} van 3`
   },
@@ -35,7 +35,7 @@ const TXT = {
     hour: "h", about: "about", until: "until about",
     times: d => `Times on ${d}`, waxTab: "Waxing", at: "at",
     polish: "Nail polish is included with French and Ozone, not with the basic treatment.",
-    wax: "Not sure whether to pick Rica or Brazilian? Choose either one and mention it in your message in step 3 — we'll advise you.",
+    wax: "Brazilian beads are hard wax beads, not a bikini treatment: we do not wax the bikini line or intimate area. Not sure whether to pick Rica or Brazilian beads? Choose either one and mention it in your message in step 3 — we'll advise you.",
     loadErr: "Error loading services. Please refresh the page.",
     stepOf: (n) => `Step ${n} of 3`
   }
