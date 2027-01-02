@@ -202,9 +202,8 @@
     "from": 30,
     "services": {
       "legs": {
-        "name": "Legs",
+        "name": "Basic Pedicure",
         "name_nl": "Basis pedicure (incl. onderbenen)",
-        "name_en": "Leg Pedicure",
         "note": "*Without nail polish",
         "minutes": 50
       },
@@ -226,9 +225,8 @@
     "from": 25,
     "services": {
       "hands": {
-        "name": "Hands",
+        "name": "Basic Manicure",
         "name_nl": "Basis manicure",
-        "name_en": "Classic Manicure",
         "note": "*Without nail polish",
         "minutes": 30
       },
